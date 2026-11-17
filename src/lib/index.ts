@@ -4,6 +4,10 @@ export type PostFrontmatter = {
   short?: string;
   date: string;
   cover?: string;
+  /** the post has a full-screen hero: the Hero*.svelte file next to
+      +page.md, as `./Hero.svelte`. Set exactly when the file exists, else
+      the layout throws (see lab/(posts)/+layout.ts). */
+  hero?: string;
   /** the cover is pixel art (e.g. a 1-bit dither exported at one pixel per
       dot): served untouched instead of re-encoded and resized, and scaled up
       with hard pixel edges */

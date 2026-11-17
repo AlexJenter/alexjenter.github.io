@@ -4,6 +4,7 @@ title: Raymarching a Scene
 short: Raymarching
 date: "2026-10-19"
 description: "An outline for a sphere-traced scene, with no edge detection: only the near misses of each ray."
+hero: ./Hero.svelte
 ---
 
 <script>

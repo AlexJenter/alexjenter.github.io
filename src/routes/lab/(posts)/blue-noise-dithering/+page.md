@@ -6,6 +6,7 @@ date: "2026-07-14"
 description: "TIL: a one-bit dither is one comparison per pixel. Inspired by Acerola."
 cover: ./cover-1bit.png
 coverPixelated: true
+hero: ./Hero.svelte
 ---
 
 <script>

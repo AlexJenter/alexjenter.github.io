@@ -3,10 +3,11 @@
     import Date from "$lib/components/Date.svelte";
     import Seo from "$lib/components/Seo.svelte";
 
-    // Lazy: the keys alone say which post has a hero (known on the server too,
-    // so the shell is in the prerendered HTML); only that post's hero module
-    // is ever loaded.
-    const heroModules = import.meta.glob("/src/routes/lab/**/Hero.svelte");
+    // Lazy: only the module the frontmatter names (`data.hero`, checked in
+    // +layout.ts) is ever loaded. Same pattern as the check there.
+    const heroModules = import.meta.glob(
+        "/src/routes/lab/\\(posts\\)/*/Hero*.svelte",
+    );
 
     interface Props {
         children: Snippet;
@@ -15,16 +16,13 @@
             date?: string;
             description?: string;
             slug?: string;
+            hero?: string;
         };
     }
 
     let { children, data }: Props = $props();
 
-    const heroKey = $derived(
-        Object.keys(heroModules).find((k) =>
-            k.includes(`/${data.slug}/Hero.svelte`),
-        ),
-    );
+    const heroKey = $derived(data.hero);
     let Hero = $state<Component | null>(null);
 
     $effect(() => {

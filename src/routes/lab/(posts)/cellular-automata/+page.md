@@ -6,6 +6,7 @@ date: "2026-06-29"
 cover: ./cover.svg
 description: A 3 KB HTML file I wrote in 2016, rebuilt — Wolfram's 256 rules, live.
 tags: graphics, math, time-capsule
+hero: ./Hero.svelte
 ---
 
 <script>

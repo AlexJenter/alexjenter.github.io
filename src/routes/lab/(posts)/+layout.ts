@@ -12,14 +12,36 @@ export const load = (async ({ url }) => {
   const mdModules = import.meta.glob("/src/routes/lab/**/+page.md", {
     import: "metadata",
   });
-  const slug = url.pathname.split("/").filter(Boolean).at(-1) ?? "";
-
-  const mdKey = Object.keys(mdModules).find((path) =>
-    path.includes(`/${slug}/+page.md`),
+  // Only the keys are used here (the loaders live in +layout.svelte): the
+  // hero files that exist, to check them against the frontmatter.
+  const heroFiles = Object.keys(
+    import.meta.glob("/src/routes/lab/\\(posts\\)/*/Hero*.svelte"),
   );
+  const slug = url.pathname.split("/").filter(Boolean).at(-1) ?? "";
+  const dir = `/src/routes/lab/(posts)/${slug}`;
+
+  const mdKey = `${dir}/+page.md` in mdModules ? `${dir}/+page.md` : undefined;
   const metadata = mdKey
     ? ((await mdModules[mdKey]()) as PostFrontmatter)
     : undefined;
+
+  // `hero:` in the frontmatter and a Hero*.svelte next to the post go
+  // together. Either one alone throws: that fails the build, and shows as an
+  // error in dev, instead of a silent missing or empty first screen.
+  const heroKey = metadata?.hero
+    ? `${dir}/${metadata.hero.replace("./", "")}`
+    : undefined;
+  if (heroKey && !heroFiles.includes(heroKey))
+    throw new Error(
+      `${mdKey}: hero "${metadata!.hero}" wasn't found. The hero file must ` +
+        `sit next to +page.md and be named Hero*.svelte.`,
+    );
+  const strayHero = heroFiles.find((k) => k.startsWith(`${dir}/`));
+  if (metadata && !heroKey && strayHero)
+    throw new Error(
+      `${strayHero} exists, but ${mdKey} has no \`hero:\` in its frontmatter. ` +
+        `Add \`hero: ./Hero.svelte\`, or remove the file.`,
+    );
 
   // Drafts exist only while developing: the build skips them (see
   // prerender.handleHttpError in svelte.config.js), and the 404.html
@@ -32,5 +54,7 @@ export const load = (async ({ url }) => {
     date: metadata?.date,
     description: metadata?.description,
     slug,
+    /** module key of the hero (see +layout.svelte), when the post has one */
+    hero: heroKey,
   };
 }) satisfies LayoutLoad;

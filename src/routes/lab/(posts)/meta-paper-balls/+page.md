@@ -5,6 +5,7 @@ short: Metaballs
 date: "2026-06-15"
 cover: ./cover.png
 description: Organic blobs that merge when they meet — just like people with their ideas
+hero: ./Hero.svelte
 ---
 
 Around summer 2015, working at [attribute.ch](https://www.attribute.ch/en), I was sitting in a design meeting for [re-fugium.com](https://www.re-fugium.com/). Among many other questions we were looking for a strong visual that would convey the goal of the project: networking young people across many disciplines and sharing knowledge.
