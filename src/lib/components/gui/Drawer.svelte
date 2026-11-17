@@ -7,10 +7,13 @@
         /** Opt into the structured responsive grid (1 / 2 / 4 columns with
             named A–D slots). Off by default = the original auto-fit flow. */
         grid?: boolean;
+        /** Show the "Read ↓" link to the post's #article. Off for a page
+            that has no article below the hero. */
+        read?: boolean;
         children?: Snippet;
     }
 
-    let { title, grid = false, children }: Props = $props();
+    let { title, grid = false, read = true, children }: Props = $props();
 
     let section = $state<HTMLElement>();
     let open = $state(false);
@@ -56,7 +59,9 @@
             <span aria-hidden="true">{open ? "↓" : "↑"}</span>
             <span class="sr-only">{open ? "hide" : "show"} controls</span>
         </button>
-        <a href="#article">Read <span aria-hidden="true">↓</span></a>
+        {#if read}
+            <a href="#article">Read <span aria-hidden="true">↓</span></a>
+        {/if}
     </div>
     <div class="grid" class:cols={grid}>
         {@render children?.()}
