@@ -31,14 +31,13 @@ export function buildPaths(sheet: Sheet, p: Params): string[] {
       pulse
         .map((value, valueIndex) => {
           const xCurrent = valueIndex * xIncrement + x0;
-          // const yCurrent = yPulse - value * p.amplitude;
-          const yCurrent = Math.min(
-            history[valueIndex],
-            yPulse - value * p.amplitude,
-          );
+          const yCurrent = yPulse - value * p.amplitude;
+          const yMax =
+            pulseIndex > 0 ? Math.min(yCurrent, history[valueIndex]) : yCurrent;
 
-          history[valueIndex] = yCurrent;
-          return ` L ${xCurrent} ${yCurrent}`;
+          history[valueIndex] = yMax;
+
+          return ` L ${xCurrent} ${yMax}`;
         })
         .join("")
     );
