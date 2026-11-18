@@ -1,4 +1,4 @@
-import type { Sheet } from "./plot";
+import type { Sheet } from "../plot";
 import data from "../../cp1919.json" with { type: "json" };
 
 /** Your parameters. Add fields here, and a control for each in +page@.svelte. */

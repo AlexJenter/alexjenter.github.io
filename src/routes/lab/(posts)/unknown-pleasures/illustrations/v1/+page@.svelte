@@ -6,7 +6,7 @@
         Toggle,
         Button,
     } from "$lib/components/gui";
-    import { PAPERS, presetOf, type Paper } from "./plot";
+    import { PAPERS, presetOf, type Paper } from "../plot";
     import { buildPaths, defaults } from "./art";
 
     // `@` in the file name resets the layout chain to the root layout, so the
