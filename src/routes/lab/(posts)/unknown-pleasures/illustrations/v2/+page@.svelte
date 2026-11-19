@@ -89,6 +89,14 @@
                 {#each paths as d, i (i)}
                     <path {d} />
                 {/each}
+                <path d="M0 0 H10" />
+                <path d="M0 0 V10" />
+                <path d="M{width - 10} 0 H{width}" />
+                <path d="M{width} 0 V10" />
+                <path d="M0 {height} H10" />
+                <path d="M0 {height - 10} V{height}" />
+                <path d="M{width} {height} H{width - 10}" />
+                <path d="M{width} {height - 10} V{height}" />
             </g>
         </svg>
     </div>
