@@ -30,7 +30,7 @@
         const pulses = data.pulses.toReversed();
         pulses.length = maxLength;
 
-        let history: number[] = [];
+        let skyline: number[] = [];
 
         let active: Path2D | undefined;
         pulses.forEach((pulse, pulseIndex) => {
@@ -41,11 +41,11 @@
             pulse.forEach((y, i) => {
                 const x = ((i + 1) / n) * w;
                 const currentY = -1 * y * scale + pulseY;
-                const maxY =
-                    pulseIndex > 0 ? Math.min(currentY, history[i]) : currentY;
+                const minY =
+                    pulseIndex > 0 ? Math.min(currentY, skyline[i]) : currentY;
 
-                path.lineTo(x, maxY);
-                history[i] = maxY;
+                path.lineTo(x, minY);
+                skyline[i] = minY;
             });
             if (pulseIndex === step) {
                 active = path;

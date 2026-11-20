@@ -20,22 +20,22 @@
 
         const pts = data.pulses.toReversed();
 
-        let history: number[] = [];
+        let skyline: number[] = [];
 
         pts.forEach((pulse, pulseIndex) => {
             const pulseY = (nPulses - pulseIndex) * yIncrement + marginTop;
             ctx.beginPath();
             ctx.moveTo(0, pulseY);
-            // history[0] = pulseY;
+            // skyline[0] = pulseY;
 
             pulse.forEach((y, i) => {
                 const x = (i / (n - 1)) * w;
                 const currentY = -1 * y * scale + pulseY;
-                const maxY =
-                    pulseIndex > 0 ? Math.min(currentY, history[i]) : currentY;
+                const minY =
+                    pulseIndex > 0 ? Math.min(currentY, skyline[i]) : currentY;
 
-                ctx.lineTo(x, maxY);
-                history[i] = maxY;
+                ctx.lineTo(x, minY);
+                skyline[i] = minY;
             });
 
             ctx.stroke();

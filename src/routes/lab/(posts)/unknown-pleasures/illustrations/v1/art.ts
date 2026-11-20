@@ -22,7 +22,7 @@ export function buildPaths(sheet: Sheet, p: Params): string[] {
   const y1 = h - sheet.margin;
   const yIncrement = (y1 - y0) / data.pulses.length;
   const xIncrement = (x1 - x0) / (data.pulses[0].length - 1);
-  const history = Array.from(data.pulses[0], () => Infinity);
+  const skyline = Array.from(data.pulses[0], () => Infinity);
 
   return data.pulses.toReversed().map((pulse, pulseIndex) => {
     const yPulse = y1 - pulseIndex * yIncrement;
@@ -32,12 +32,12 @@ export function buildPaths(sheet: Sheet, p: Params): string[] {
         .map((value, valueIndex) => {
           const xCurrent = valueIndex * xIncrement + x0;
           const yCurrent = yPulse - value * p.amplitude;
-          const yMax =
-            pulseIndex > 0 ? Math.min(yCurrent, history[valueIndex]) : yCurrent;
+          const yMin =
+            pulseIndex > 0 ? Math.min(yCurrent, skyline[valueIndex]) : yCurrent;
 
-          history[valueIndex] = yMax;
+          skyline[valueIndex] = yMin;
 
-          return ` L ${xCurrent} ${yMax}`;
+          return ` L ${xCurrent} ${yMin}`;
         })
         .join("")
     );
