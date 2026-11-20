@@ -6,7 +6,13 @@
         Toggle,
         Button,
     } from "$lib/components/gui";
-    import { PAPERS, presetOf, type Paper } from "../plot";
+    import {
+        PAPERS,
+        cropMarks,
+        markSlug,
+        presetOf,
+        type Paper,
+    } from "../plot";
     import { buildPaths, defaults } from "./art";
 
     // `@` in the file name resets the layout chain to the root layout, so the
@@ -17,6 +23,7 @@
     let height = $state<number>(PAPERS.A4[1]);
     let margin = $state(15);
     let pen = $state(0.3);
+    let marks = $state(true); // crop marks, for a sheet cut from larger paper
 
     // Art (see art.ts)
     let amplitude = $state(defaults.amplitude);
@@ -39,6 +46,9 @@
     }
 
     const sheet = $derived({ width, height, margin });
+    // Marks sit outside the sheet, so the viewBox grows by a slug on every
+    // side. It starts at -slug: art coordinates stay 0,0 = sheet top left.
+    const slug = $derived(marks ? markSlug(pen) : 0);
     const paths = $derived(buildPaths(sheet, { amplitude }));
 
     let svg = $state<SVGSVGElement>();
@@ -55,7 +65,7 @@
                 type: "image/svg+xml",
             }),
         );
-        a.download = `unknown-pleasures-v2-${width}x${height}mm.svg`;
+        a.download = `unknown-pleasures-v2-${width}x${height}mm${marks ? "-marks" : ""}.svg`;
         a.click();
         URL.revokeObjectURL(a.href);
     }
@@ -71,14 +81,17 @@
         <svg
             bind:this={svg}
             xmlns="http://www.w3.org/2000/svg"
-            width="{width}mm"
-            height="{height}mm"
-            viewBox="0 0 {width} {height}"
-            style="--ar: {width / height}"
+            width="{width + 2 * slug}mm"
+            height="{height + 2 * slug}mm"
+            viewBox="{-slug} {-slug} {width + 2 * slug} {height + 2 * slug}"
+            style="--ar: {(width + 2 * slug) / (height + 2 * slug)}"
             role="img"
             aria-label="Plot preview on a {width} by {height} mm sheet"
         >
-            <rect data-screen class="sheet" {width} {height} />
+            <!-- with marks on, they show the sheet; the outline would double it -->
+            {#if !marks}
+                <rect data-screen class="sheet" {width} {height} />
+            {/if}
             <g
                 fill="none"
                 stroke="#000"
@@ -89,14 +102,7 @@
                 {#each paths as d, i (i)}
                     <path {d} />
                 {/each}
-                <path d="M0 0 H10" />
-                <path d="M0 0 V10" />
-                <path d="M{width - 10} 0 H{width}" />
-                <path d="M{width} 0 V10" />
-                <path d="M0 {height} H10" />
-                <path d="M0 {height - 10} V{height}" />
-                <path d="M{width} {height} H{width - 10}" />
-                <path d="M{width} {height - 10} V{height}" />
+                {#if marks}<path d={cropMarks(sheet)} />{/if}
             </g>
         </svg>
     </div>
@@ -129,6 +135,7 @@
                 bind:value={() => landscape, setLandscape}
                 label="Landscape"
             />
+            <Toggle bind:value={marks} label="Crop marks" />
             <Slider
                 bind:value={margin}
                 min={0}
