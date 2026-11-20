@@ -14,42 +14,47 @@
         type Paper,
     } from "../plot";
     import { buildPaths, defaults } from "./art";
+    import { hashState, type Fields } from "../settings.svelte";
 
     // `@` in the file name resets the layout chain to the root layout, so the
     // (posts) layout (article header, hero lookup) does not wrap this page.
 
-    // Sheet
-    let width = $state<number>(PAPERS.A4[0]);
-    let height = $state<number>(PAPERS.A4[1]);
-    let margin = $state(15);
-    let pen = $state(0.3);
-    let marks = $state(true); // crop marks, for a sheet cut from larger paper
+    // Everything the drawer sets: defaults and ranges once, here. The URL hash
+    // holds the values that differ from them (see ../settings.svelte.ts). Add a field
+    // for every new art param.
+    const fields = {
+        w: { default: PAPERS.A4[0], min: 50, max: 600 },
+        h: { default: PAPERS.A4[1], min: 50, max: 600 },
+        m: { default: 15, min: 0, max: 40 },
+        pen: { default: 0.3, min: 0.1, max: 1 },
+        marks: { default: true },
+        amp: { default: defaults.amplitude, min: 0, max: 1 },
+    } satisfies Fields;
 
-    // Art (see art.ts)
-    let amplitude = $state(defaults.amplitude);
+    const s = hashState(fields);
 
     // Preset and orientation are views of width/height, not state of their
     // own: picking a preset overwrites both, editing either one by hand makes
     // it "Custom" (unless it lands on a preset again).
-    const preset = $derived(presetOf(width, height));
-    const landscape = $derived(width > height);
+    const preset = $derived(presetOf(s.w, s.h));
+    const landscape = $derived(s.w > s.h);
 
     function setPreset(name: string) {
         if (!(name in PAPERS)) return; // "Custom" just keeps the sizes
         const [a, b] = PAPERS[name as Paper];
-        [width, height] = landscape ? [b, a] : [a, b];
+        [s.w, s.h] = landscape ? [b, a] : [a, b];
     }
 
     function setLandscape(on: boolean) {
         if (on === landscape) return;
-        [width, height] = [height, width];
+        [s.w, s.h] = [s.h, s.w];
     }
 
-    const sheet = $derived({ width, height, margin });
+    const sheet = $derived({ width: s.w, height: s.h, margin: s.m });
     // Marks sit outside the sheet, so the viewBox grows by a slug on every
     // side. It starts at -slug: art coordinates stay 0,0 = sheet top left.
-    const slug = $derived(marks ? markSlug(pen) : 0);
-    const paths = $derived(buildPaths(sheet, { amplitude }));
+    const slug = $derived(s.marks ? markSlug(s.pen) : 0);
+    const paths = $derived(buildPaths(sheet, { amplitude: s.amp }));
 
     let svg = $state<SVGSVGElement>();
 
@@ -65,7 +70,7 @@
                 type: "image/svg+xml",
             }),
         );
-        a.download = `unknown-pleasures-v2-${width}x${height}mm${marks ? "-marks" : ""}.svg`;
+        a.download = `unknown-pleasures-v2-${s.w}x${s.h}mm${s.marks ? "-marks" : ""}.svg`;
         a.click();
         URL.revokeObjectURL(a.href);
     }
@@ -81,28 +86,28 @@
         <svg
             bind:this={svg}
             xmlns="http://www.w3.org/2000/svg"
-            width="{width + 2 * slug}mm"
-            height="{height + 2 * slug}mm"
-            viewBox="{-slug} {-slug} {width + 2 * slug} {height + 2 * slug}"
-            style="--ar: {(width + 2 * slug) / (height + 2 * slug)}"
+            width="{s.w + 2 * slug}mm"
+            height="{s.h + 2 * slug}mm"
+            viewBox="{-slug} {-slug} {s.w + 2 * slug} {s.h + 2 * slug}"
+            style="--ar: {(s.w + 2 * slug) / (s.h + 2 * slug)}"
             role="img"
-            aria-label="Plot preview on a {width} by {height} mm sheet"
+            aria-label="Plot preview on a {s.w} by {s.h} mm sheet"
         >
             <!-- with marks on, they show the sheet; the outline would double it -->
-            {#if !marks}
-                <rect data-screen class="sheet" {width} {height} />
+            {#if !s.marks}
+                <rect data-screen class="sheet" width={s.w} height={s.h} />
             {/if}
             <g
                 fill="none"
                 stroke="#000"
-                stroke-width={pen}
+                stroke-width={s.pen}
                 stroke-linejoin="round"
                 stroke-linecap="round"
             >
                 {#each paths as d, i (i)}
                     <path {d} />
                 {/each}
-                {#if marks}<path d={cropMarks(sheet)} />{/if}
+                {#if s.marks}<path d={cropMarks(sheet)} />{/if}
             </g>
         </svg>
     </div>
@@ -118,16 +123,16 @@
                 label="Paper"
             />
             <Slider
-                bind:value={width}
-                min={50}
-                max={600}
+                bind:value={s.w}
+                min={fields.w.min}
+                max={fields.w.max}
                 step={0.1}
                 label="Width mm"
             />
             <Slider
-                bind:value={height}
-                min={50}
-                max={600}
+                bind:value={s.h}
+                min={fields.h.min}
+                max={fields.h.max}
                 step={0.1}
                 label="Height mm"
             />
@@ -135,27 +140,27 @@
                 bind:value={() => landscape, setLandscape}
                 label="Landscape"
             />
-            <Toggle bind:value={marks} label="Crop marks" />
+            <Toggle bind:value={s.marks} label="Crop marks" />
             <Slider
-                bind:value={margin}
-                min={0}
-                max={40}
+                bind:value={s.m}
+                min={fields.m.min}
+                max={fields.m.max}
                 step={1}
                 label="Margin mm"
             />
             <Slider
-                bind:value={pen}
-                min={0.1}
-                max={1}
+                bind:value={s.pen}
+                min={fields.pen.min}
+                max={fields.pen.max}
                 step={0.05}
                 label="Pen mm"
             />
         </div>
         <div class="area-B">
             <Slider
-                bind:value={amplitude}
-                min={0}
-                max={1}
+                bind:value={s.amp}
+                min={fields.amp.min}
+                max={fields.amp.max}
                 step={0.01}
                 label="Amplitude"
             />

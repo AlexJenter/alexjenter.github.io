@@ -30,8 +30,8 @@ export function presetOf(width: number, height: number): Paper | "Custom" {
 const n = (v: number) => +v.toFixed(2);
 
 /** Crop mark geometry, mm: distance from the sheet corner, tick length. */
-export const MARK_GAP = 3;
-export const MARK_LEN = 6;
+export const MARK_GAP = 4;
+export const MARK_LEN = 4;
 
 /** Extra room the marks need around the sheet, so the pen width fits too. */
 export function markSlug(pen: number): number {
