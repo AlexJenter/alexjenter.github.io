@@ -29,7 +29,7 @@
             // history[0] = pulseY;
 
             pulse.forEach((y, i) => {
-                const x = ((i + 1) / n) * w;
+                const x = (i / (n - 1)) * w;
                 const currentY = -1 * y * scale + pulseY;
                 const maxY =
                     pulseIndex > 0 ? Math.min(currentY, history[i]) : currentY;

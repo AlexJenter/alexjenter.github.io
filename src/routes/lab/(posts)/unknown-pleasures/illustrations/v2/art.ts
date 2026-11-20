@@ -17,7 +17,7 @@ export function buildPaths(sheet: Sheet, p: Params): string[] {
   const y0 = sheet.margin + 25 * p.amplitude;
   const y1 = h - sheet.margin;
   const yIncrement = (y1 - y0) / data.pulses.length;
-  const xIncrement = (x1 - x0) / data.pulses[0].length;
+  const xIncrement = (x1 - x0) / (data.pulses[0].length - 1);
   const history = Array.from(data.pulses[0], () => Infinity);
 
   return data.pulses.toReversed().map((pulse, pulseIndex) => {
