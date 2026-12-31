@@ -171,3 +171,11 @@ img {
     height: 100%;
     background: var(--color-bg);
 }
+
+/* footnote "back" arrow: at least a 24px target (WCAG 2.5.8) */
+a.footnote-backref {
+    display: inline-block;
+    min-width: 24px;
+    min-height: 24px;
+    text-align: center;
+}
