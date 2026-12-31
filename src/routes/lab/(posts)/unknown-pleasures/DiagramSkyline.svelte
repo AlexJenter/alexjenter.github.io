@@ -73,7 +73,7 @@
         <output>#{String(step).padStart(3, "0")}</output>
     </div>
     {#key theme.resolved}
-        <Canvas {update} fps={1} />
+        <Canvas {update} fps={1} label="Diagram of the skyline method: 13 stacked pulses, each clipped by those in front of it, with a highlight stepping from the front line to the back" />
     {/key}
 </div>
 
