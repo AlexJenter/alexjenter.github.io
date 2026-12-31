@@ -50,7 +50,7 @@ Think of it as every pixel pulling the point toward itself with a force proporti
 
 My implementation is not without its flaws. The effect works best on images with high contrast, large areas of low light and on edges. Areas of uniform value often lack uniform distribution with clusters forming randomly. Tweaking those weights should help, so the controls have a weight curve: it reshapes how much ink each tone gets, and moving its first point to the right cuts off everything below a tone. I have not yet tested whether it cures the clustering.
 
-Hero: Based on Photo by <a href="https://unsplash.com/@dawncasey?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Dawn Casey</a> on <a href="https://unsplash.com/photos/a-close-up-of-a-succulent-plant-on-a-black-background-N30PVeoXad8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+Photo credit: Based on Photo by <a href="https://unsplash.com/@dawncasey?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Dawn Casey</a> on <a href="https://unsplash.com/photos/a-close-up-of-a-succulent-plant-on-a-black-background-N30PVeoXad8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 [^1]: [Coding Challenge 181: Weighted Voronoi Stippling](https://www.youtube.com/watch?v=Bxdt6T_1qgc)
 
