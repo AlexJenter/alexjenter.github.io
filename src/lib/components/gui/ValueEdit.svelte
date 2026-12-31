@@ -67,7 +67,7 @@
     over exactly its box, so switching between the two cannot move anything.
     One underline on the wrapper serves both states.
 -->
-<span class="field" style:min-width="{chars}ch">
+<span class="field" style:min-width="max(24px, {chars}ch)">
     <button
         bind:this={buttonEl}
         type="button"
