@@ -17,6 +17,8 @@ import DiagramSkyline from './DiagramSkyline.svelte'
 
 <Experience/>
 
+The 80 lines are 80 consecutive pulses, one every 1.34 seconds, so the whole cover spans about 107 seconds ([Weltevrede 2019](https://theconversation.com/joy-division-40-years-on-from-unknown-pleasures-astronomers-have-revisited-the-pulsar-from-the-iconic-album-cover-119861)).
+
 ## Motivation
 
 It's been a while since i've just coded some visual just for fun.
