@@ -46,7 +46,7 @@
 
 <div class="experience">
     {#key theme.resolved}
-        <Canvas {update} />
+        <Canvas {update} label="80 stacked pulses from pulsar CP 1919, redrawn after the Unknown Pleasures cover" />
     {/key}
 </div>
 
