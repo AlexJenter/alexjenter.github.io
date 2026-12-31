@@ -111,7 +111,7 @@
     }
 
     .out {
-        --size: 22px;
+        --size: 24px;
         width: var(--size);
         height: var(--size);
         padding: 0;
